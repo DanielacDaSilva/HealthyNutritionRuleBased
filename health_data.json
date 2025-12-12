@@ -1,0 +1,23 @@
+{
+  "constants": {
+    "kcal_per_pound": 3500,
+    "lbs_to_kg": 2.20462
+  },
+  "healthy_loss": {
+    "lbs_per_week_min": 0.5,
+    "lbs_per_week_max": 2.0
+  },
+  "activity_levels": {
+    "sedentary": 1.2,
+    "lightly_active": 1.375,
+    "moderately_active": 1.55,
+    "very_active": 1.725,
+    "extra_active": 1.9
+  },
+  "formulas": {
+    "bmr_female": "BMR = 10 × weight_kg + 6.25 × height_cm − 5 × age − 161",
+    "bmr_male": "BMR = 10 × weight_kg + 6.25 × height_cm − 5 × age + 5",
+    "tdee": "TDEE = BMR × Activity Level",
+    "weekly_weight_change": "Weekly Change (lbs) = (Daily Calorie Deficit × 7) / 3500"
+  }
+}

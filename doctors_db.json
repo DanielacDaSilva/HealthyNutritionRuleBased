@@ -1,0 +1,26 @@
+{
+    "experts": [
+        {
+            "name": "Jhon Due",
+            "email": "jhondue@gmail.com",
+            "password_hash": "scrypt:32768:8:1$sGwWaLubfshxfUmh$00fe53ac35683f5e2b3067b6b8760d21290960fb6b5ef009c76d9fc0d7d43eb37f29a7526a736b3a31c34759c38a91048aa167c0800082c6eec068a28aa0f9b3",
+            "license": "1234567890",
+            "state": "MA",
+            "specialty": "endocrinologist",
+            "serial": "MED-7787C646",
+            "status": "ACTIVE"
+        }
+    ],
+    "doctors": [
+        {
+            "name": "Jhon Due",
+            "email": "jhondue@gmail.com",
+            "password_hash": "scrypt:32768:8:1$kDEjC2wrEc0GU3e3$9af958994a2fc16f05833ffa4be1f73796a47a91ea2fae619a1a0b5a9c09596560a2081ac66960c8d96bdc82bdff9b4f5d2e31b29c3406150e5d740321cf6d9e",
+            "license": "1234567890",
+            "state": "MA",
+            "specialty": "endocrinologist",
+            "serial": "MED-EA048795",
+            "status": "ACTIVE"
+        }
+    ]
+}

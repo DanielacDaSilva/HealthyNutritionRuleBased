@@ -1,0 +1,14 @@
+{
+  "experts": [
+    {
+      "name": "Dr. Laura Smith",
+      "specialty": "Clinical Nutrition",
+      "verify_url": "https://example.com/laura-smith"
+    },
+    {
+      "name": "Dr. Michael Adams",
+      "specialty": "Endocrinology",
+      "verify_url": "https://example.com/michael-adams"
+    }
+  ]
+}

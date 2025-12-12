@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Create Medical Account</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+body { font-family:"Arial Black",Arial,sans-serif; background:#e8faff; margin:0; padding:26px; }
+.container { max-width:600px; margin:auto; }
+.box { background:#fff; border:3px solid #009e2f; border-radius:14px; padding:20px; box-shadow:0 0 12px #b6e8d0; }
+h1 { color:#009e2f; text-align:center; margin-bottom:18px; }
+input { width:100%; padding:12px; border:2px solid #71c9ff; border-radius:10px; background:#f8fbff; margin-bottom:12px; font-size:14px; }
+button { width:100%; padding:14px; border:none; border-radius:10px; background:#009e2f; color:#fff; cursor:pointer; font-size:15px; }
+button:hover { background:#007929; }
+.nav { text-align:center; margin-bottom:18px; }
+.nav a { margin:0 8px; text-decoration:none; color:#0070b8; }
+.flash { margin:10px 0; padding:10px; border-radius:8px; }
+.flash.danger { background:#ffe5e5; }
+.flash.success { background:#e7ffe7; }
+.flash.info { background:#e7f1ff; }
+.flash.warning { background:#fff6d6; }
+</style>
+</head>
+<body>
+<div class="nav">
+  <a href="{{ url_for('index') }}">Home</a> |
+  <a href="{{ url_for('experts_page') }}">Experts</a> |
+  <a href="{{ url_for('calculator') }}">Calculator</a> |
+  <a href="{{ url_for('login_page') }}">Doctor Login</a>
+</div>
+
+<div class="container">
+  <h1>Create Medical Account</h1>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for cat, msg in messages %}
+        <div class="flash {{cat}}">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="box">
+    <form method="POST">
+      <input name="name" placeholder="Full Name" required>
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="password" type="password" placeholder="Password (min 8 chars)" required>
+      <input name="license" placeholder="Medical License (NPI – 10 digits)" required>
+      <input name="state" placeholder="Practicing State (e.g., MA, NY, CA)" required>
+      <input name="specialty" placeholder="Specialty (e.g., Nutrition, Endocrinology)" required>
+      <button type="submit">Create Account</button>
+    </form>
+    <p style="text-align:center; margin-top:12px;">
+      Already have an account? <a href="{{ url_for('login_page') }}">Log in</a>
+    </p>
+  </div>
+</div>
+</body>
+</html>

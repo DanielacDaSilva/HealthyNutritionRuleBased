@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Article Analysis Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Article Analysis Result</h1>
+
+    <div class="card">
+
+        <p><strong>Classification:</strong> {{ classification }}</p>
+
+        <p><strong>Reasons:</strong></p>
+        <ul>
+            {% for reason in reasons %}
+                <li>{{ reason }}</li>
+            {% endfor %}
+        </ul>
+
+        <p><strong>Detected Claims:</strong></p>
+        <ul>
+            {% for claim in claims %}
+                <li>{{ claim }}</li>
+            {% endfor %}
+        </ul>
+
+        <p><strong>Expert Links Provided:</strong></p>
+        <ul>
+            {% for link in expert_links %}
+                <li>{{ link }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    <a href="/" class="back">← Back to Home</a>
+</div>
+
+</body>
+</html>

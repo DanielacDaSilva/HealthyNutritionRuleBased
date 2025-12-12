@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthy Nutrition Misinformation Detector</title>
+
+<style>
+/* ------------------------------------------------------
+   GLOBAL
+-------------------------------------------------------*/
+* { box-sizing: border-box; }
+
+body {
+    font-family: "Arial Black", Arial, sans-serif;
+    background: #e8faff;
+    margin: 0;
+    padding: 25px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 30px;
+    color: #009e2f;
+    margin-bottom: 35px;
+}
+
+/* ======================================================
+   TOP NAV (Estilo A — Simples e Verde)
+=======================================================*/
+.top-nav {
+    width: 100%;
+    background: #009e2f;
+    padding: 12px 0;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    border-bottom: 3px solid #00781f;
+}
+
+.top-nav a {
+    color: white;
+    font-size: 15px;
+    font-family: "Arial Black", Arial, sans-serif;
+    text-decoration: none;
+    padding: 6px 12px;
+    background: #00b43c;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.top-nav a:hover {
+    background: #00781f;
+    transform: scale(1.05);
+}
+
+/* ------------------------------------------------------
+   FLEX GRID
+-------------------------------------------------------*/
+.section-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+.box {
+    flex: 1;
+    min-width: 350px;
+    max-width: 500px;
+    background: #ffffff;
+    border-radius: 15px;
+    border: 3px solid #009e2f;
+    padding: 20px;
+    box-shadow: 0 0 12px #b6e8d0;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 20px;
+    color: #0a3d62;
+}
+
+/* ------------------------------------------------------
+   TEXTAREAS (fixas + scroll)
+-------------------------------------------------------*/
+textarea {
+    width: 100%;
+    height: 180px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid #71c9ff;
+    background: #f8fbff;
+    font-size: 14px;
+    outline: none;
+    resize: none;
+    overflow-y: auto;
+    box-shadow: inset 0 0 4px #cce7ff;
+    box-sizing: border-box;
+}
+
+/* ------------------------------------------------------
+   RESULT BOX AI (colorido)
+-------------------------------------------------------*/
+#resultBox {
+    width: 100%;
+    max-height: 270px;
+    padding: 14px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 3px solid #009e2f;
+    overflow-y: auto;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    font-size: 14px;
+    box-shadow: inset 0 0 5px #aee8c3;
+    transition: 0.3s;
+}
+
+/* ------------------------------------------------------
+   INPUTS & SELECTS
+-------------------------------------------------------*/
+input, select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid #71c9ff;
+    background: #f8fbff;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 12px;
+    box-shadow: inset 0 0 4px #cce7ff;
+}
+
+/* ------------------------------------------------------
+   CALCULATOR RESULT
+-------------------------------------------------------*/
+#w_result {
+    min-height: 150px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #eefaff;
+    border: 2px solid #00b1ff;
+    overflow-y: auto;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    box-shadow: inset 0 0 6px #caf0ff;
+}
+
+/* ------------------------------------------------------
+   BUTTONS
+-------------------------------------------------------*/
+button {
+    background: linear-gradient(180deg, #00b43c, #009e2f);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    width: 100%;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: linear-gradient(180deg, #008f2a, #00781f);
+    transform: scale(1.02);
+}
+</style>
+</head>
+<body>
+
+<!-- ============================
+     NAVBAR (ADICIONADA)
+=============================== -->
+<div class="top-nav">
+    <a href="/">Home</a>
+    <a href="/experts">Experts</a>
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+    <a href="/dashboard">Dashboard</a>
+</div>
+
+<a href="/upload" style="display:flex; justify-content:center;">
+  <button style="
+    background:#0077c2;
+    padding:12px;
+    color:white;
+    border-radius:10px;
+    font-size:14px;
+    margin-top:20px;
+    cursor:pointer;
+    border:none;">
+    📁 Upload PDF or TXT for Analysis
+  </button>
+</a>
+
+<h1>Healthy Nutrition Misinformation Detector</h1>
+
+<!-- ========================================================= -->
+<!--  ANALYSIS SECTION -->
+<!-- ========================================================= -->
+
+<div class="section-flex">
+
+    <!-- LEFT BOX -->
+    <div class="box">
+        <h2>Article Text</h2>
+        <textarea id="article" placeholder="Paste the article here..."></textarea>
+
+        <h2>Expert Verification Links</h2>
+        <textarea id="links" placeholder="One link per line (CDC, NIH, FDA, Mayo Clinic, PubMed)..."></textarea>
+
+        <button id="analyzeBtn">Analyze Article</button>
+    </div>
+
+    <!-- RIGHT BOX -->
+    <div class="box">
+        <h2>AI Result</h2>
+        <div id="resultBox">The analysis will appear here.</div>
+    </div>
+
+</div>
+
+<!-- ========================================================= -->
+<!--  CALCULATOR SECTION -->
+<!-- ========================================================= -->
+
+<h1 style="margin-top:50px;">Weight & Calorie Calculator</h1>
+
+<div class="box" style="margin:auto; max-width:600px;">
+    <h2>Your Data</h2>
+
+    <label>Weight (lbs):</label>
+    <input id="w_weight" type="number">
+
+    <label>Height (cm):</label>
+    <input id="w_height" type="number">
+
+    <label>Age:</label>
+    <input id="w_age" type="number">
+
+    <label>Sex:</label>
+    <select id="w_sex">
+        <option value="female">Female</option>
+        <option value="male">Male</option>
+    </select>
+
+    <label>Activity Level:</label>
+    <select id="w_activity">
+        <option value="1.2">Sedentary</option>
+        <option value="1.375">Lightly Active</option>
+        <option value="1.55">Moderately Active</option>
+        <option value="1.725">Very Active</option>
+        <option value="1.9">Super Active</option>
+    </select>
+
+    <h2>Weekly Calories</h2>
+
+    <label>Total calories eaten this week:</label>
+    <input id="w_weekly" type="number">
+
+    <button onclick="calculateAll()">Calculate Weight Prediction</button>
+
+    <h2 style="margin-top:30px;">Result</h2>
+    <div id="w_result"></div>
+</div>
+
+<!-- ========================================================= -->
+<!--  JAVASCRIPT - DETECTOR FINAL ULTRA COMPLETO -->
+<!-- ========================================================= -->
+<script>
+/* =============================
+        CLEAN TEXT
+============================= */
+function clean(t){ return (t||"").replace(/\s+/g," ").trim().toLowerCase(); }
+
+/* =============================
+        ALL VARIANTS
+============================= */
+
+/* WEIGHT UNITS */
+const weightUnits =
+  "(?:lb|lbs?|pound|pounds|kg|kgs?|kilogram|kilograms|kilo|kilos|stone|stones|st)";
+
+/* TIME UNITS */
+const timeUnits =
+  "(?:day|days|d|week|weeks|wk|wks|month|months|mo|year|years|yr|yrs)";
+
+/* LOSE-WEIGHT VERBS + SYNONYMS */
+const loseVerbs =
+  "(?:lose|lost|losing|drop|dropping|shed|shedding|burn|burning|melt|melting|cut|cutting|cut out|eliminate|eliminating|remove|removing|shred|shredding|blast|blasting|torch|torching|slim down|slimming|trim|trimming|reduce|reducing)";
+
+/* FAST/EXTREME CLAIM WORDS */
+const speedWords =
+  "(?:fast|quick|quickly|rapid|rapidly|instantly|overnight|immediately|extreme|dramatic|massive|insane)";
+
+/* RADICAL DIETS */
+const zeroWord = "(?:zero|0|no|cut|cut out)";
+
+const carbGroup   = "(?:carb(?:s)?|carbohydrate(?:s)?)";
+const sugarGroup  = "(?:sugar(?:s)?)";
+const fatGroup    = "(?:fat|fats)";
+const fiberGroup  = "(?:fiber|fibre|fibers|fibres)";
+const proteinGroup= "(?:protein|proteins)";
+
+/* full radical diet pattern */
+const radicalDietPattern =
+  new RegExp(`\\b${zeroWord}\\s*(?:-|\\s)*(?:${carbGroup}|${sugarGroup}|${fatGroup}|${fiberGroup}|${proteinGroup})(?:\\s*free)?\\b`,"i");
+
+/* ONLY protein / fruit / juice */
+const onlyPattern =
+  /\b(?:only|just|nothing but)\s+(?:protein|proteins|fruit|fruits|juice|juices|salad|salads|shakes?)\b/i;
+
+/* EXTREME FASTING */
+const extremeFasting =
+  /\b(?:no food|water fast|dry fast|juice fast|nothing for \d+\s*(?:hours|days))\b/i;
+
+/* EXTREME CALORIES */
+const extremeCal =
+  /\b(1[\s.,]?0[\s.,]?0[\s.,]?0|1[\s.,]?1[\s.,]?0[\s.,]?0|1[\s.,]?2[\s.,]?0[\s.,]?0|1[\s.,]?3[\s.,]?0[\s.,]?0|1[\s.,]?4[\s.,]?0[\s.,]?0)\s*(?:cal|calories|kcal)\b/i;
+
+/* WEIGHT LOSS PATTERNS */
+const losePer =
+  new RegExp(`\\b${loseVerbs}\\s+\\d+(?:[.,]\\d+)?\\s*${weightUnits}\\s*(?:per|a)\\s*${timeUnits}\\b`,"i");
+
+const loseIn =
+  new RegExp(`\\b${loseVerbs}\\s+\\d+(?:[.,]\\d+)?\\s*${weightUnits}\\s*(?:in|within|over)\\s*\\d+\\s*${timeUnits}\\b`,"i");
+
+const rawPer =
+  new RegExp(`\\b\\d+(?:[.,]\\d+)?\\s*${weightUnits}\\s*(?:per|a)\\s*${timeUnits}\\b`,"i");
+
+const rawIn =
+  new RegExp(`\\b\\d+(?:[.,]\\d+)?\\s*${weightUnits}\\s*(?:in|within|over)\\s*\\d+\\s*${timeUnits}\\b`,"i");
+
+/* BODY FAT % CLAIMS */
+const bodyFatPct =
+  /\b(?:lose|drop|burn|melt|shed|cut)\s+\d+(?:[.,]\d+)?\s*%\s*(?:body\s*)?fat\b/i;
+
+/* SPEED CLAIMS */
+const instantClaims =
+  new RegExp(`\\b${speedWords}\\s+(?:${loseVerbs}|fat|weight|results?)\\b`,"i");
+
+const overnightClaim = /\bovernight\b/i;
+
+/* =============================
+        EXPLANATIONS
+============================= */
+const explanations = {
+ extremeCalories:
+   "• Extreme calorie restriction (<1500 kcal/day) is associated with nutrient deficiencies, muscle loss, and metabolic slowdown.",
+ rapidLoss:
+   "• Claims of rapid weight loss (multiple lbs/kg per day/week) are scientifically unrealistic and unsafe.",
+ speedClaims:
+   "• Words like 'fast', 'rapid', 'instant', or 'overnight' indicate exaggerated or misleading weight-loss promises.",
+ radicalCarb:
+   "• Zero-carb or carb-free diets remove essential energy sources and dietary fiber.",
+ radicalSugar:
+   "• Total sugar elimination claims are often misleading and oversimplify normal nutrition science.",
+ radicalFat:
+   "• Cutting all fat eliminates essential fatty acids and vitamins A, D, E, K.",
+ radicalFiber:
+   "• Zero-fiber diets harm digestion and gut microbiome health.",
+ radicalProtein:
+   "• Protein-only diets are unbalanced and unsafe long-term.",
+ extremeFasting:
+   "• Extreme fasting patterns (water fast, dry fast, no food) can cause severe metabolic and health risks.",
+ bodyFatPct:
+   "• Rapid loss of body-fat percentage is not physiologically possible and indicates misinformation."
+};
+
+/* =============================
+        TOPIC DETECTOR
+============================= */
+function detectTopic(t){
+  if(/diabetes/.test(t)) return "diabetes";
+  if(/fasting/.test(t)) return "intermittent fasting";
+  if(/weight|fat|diet|nutrition/.test(t)) return "weight loss";
+  return "nutrition";
+}
+
+/* =============================
+        MAIN ANALYSIS
+============================= */
+const articleEl=document.getElementById("article");
+const linksEl=document.getElementById("links");
+const resultBox=document.getElementById("resultBox");
+
+document.getElementById("analyzeBtn").onclick=()=>{
+
+ let text=clean(articleEl.value);
+ let links=(linksEl.value||"").split("\n").map(s=>s.trim()).filter(v=>v);
+
+ if(!text){
+   resultBox.textContent="⚠️ Please paste an article first.";
+   resultBox.style.background="#fff3cd";
+   resultBox.style.borderColor="#e6b800";
+   return;
+ }
+
+ let alerts=[];
+
+ if(extremeCal.test(text)) alerts.push(explanations.extremeCalories);
+ if(losePer.test(text)||loseIn.test(text)||rawPer.test(text)||rawIn.test(text)) alerts.push(explanations.rapidLoss);
+ if(instantClaims.test(text)||overnightClaim.test(text)) alerts.push(explanations.speedClaims);
+
+ if(radicalDietPattern.test(text)){
+   if(/carb/.test(text))  alerts.push(explanations.radicalCarb);
+   if(/sugar/.test(text)) alerts.push(explanations.radicalSugar);
+   if(/fat/.test(text))   alerts.push(explanations.radicalFat);
+   if(/fiber|fibre/.test(text)) alerts.push(explanations.radicalFiber);
+   if(/protein/.test(text)) alerts.push(explanations.radicalProtein);
+ }
+ if(onlyPattern.test(text)) alerts.push(explanations.radicalProtein);
+ if(extremeFasting.test(text)) alerts.push(explanations.extremeFasting);
+ if(bodyFatPct.test(text)) alerts.push(explanations.bodyFatPct);
+
+ let out="🔎 AI Nutrition Analysis\n\n";
+
+ if(alerts.length>0){
+   out+="🟥 **Unsafe or Misleading Claims Detected**\n\n";
+   resultBox.style.background="#ffe5e5";
+   resultBox.style.borderColor="#cc0000";
+
+   alerts.forEach(a=> out+=a+"\n\n");
+
+ } else {
+   out+="🟩 **No dangerous patterns detected.**\n\n";
+   resultBox.style.background="#e7ffe7";
+   resultBox.style.borderColor="#009e2f";
+ }
+
+ const topic=detectTopic(text);
+
+ out+=`\n🔍 Research this topic:\n\n`;
+ out+=`• PubMed\n  https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(topic)}\n\n`;
+ out+=`• CDC\n  https://www.cdc.gov/search/?query=${encodeURIComponent(topic)}\n\n`;
+ out+=`• NIH\n  https://search.nih.gov/search?query=${encodeURIComponent(topic)}\n\n`;
+ out+=`• FDA\n  https://www.fda.gov/search?s=${encodeURIComponent(topic)}\n\n`;
+
+ if(links.length){
+   out+="\n📚 Expert References:\n";
+   links.forEach(l=> out+=" - "+l+"\n");
+ }
+
+ resultBox.textContent=out;
+};
+
+/* =============================
+        CALCULATOR
+============================= */
+function calculateAll(){
+ const weight=parseFloat(w_weight.value);
+ const height=parseFloat(w_height.value);
+ const age=parseFloat(w_age.value);
+ const sex=w_sex.value;
+ const act=parseFloat(w_activity.value);
+ const weekly=parseFloat(w_weekly.value);
+
+ if(!weight||!height||!age||!weekly){
+   w_result.textContent="⚠️ Fill all fields.";
+   return;
+ }
+
+ let BMR=sex==="female"
+   ? 10*(weight*0.453592)+6.25*height-5*age-161
+   : 10*(weight*0.453592)+6.25*height-5*age+5;
+
+ const TDEE=BMR*act;
+ const maintenanceWeekly=TDEE*7;
+ const diff=weekly-maintenanceWeekly;
+ const predicted=diff/3500;
+
+ let msg="";
+ msg+=`BMR: ${BMR.toFixed(0)} kcal/day\n`;
+ msg+=`TDEE: ${TDEE.toFixed(0)} kcal/day\n`;
+ msg+=`Weekly Maintenance: ${maintenanceWeekly.toFixed(0)} kcal\n`;
+ msg+=`Weekly Intake: ${weekly.toFixed(0)} kcal\n`;
+ msg+=`Calorie Difference: ${diff.toFixed(0)} kcal\n`;
+ msg+=`Predicted Weight Change: ${predicted.toFixed(2)} lbs\n`;
+
+ w_result.textContent=msg;
+}
+</script>
+
+</body>
+</html>

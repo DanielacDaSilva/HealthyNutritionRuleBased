@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Experts Directory</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+body { font-family:"Arial Black",Arial,sans-serif; background:#e8faff; padding:25px; }
+.container { max-width:900px; margin:auto; }
+.box { background:white; padding:20px; border-radius:12px; border:3px solid #009e2f; box-shadow:0 0 12px #b6e8d0; }
+h1 { text-align:center; color:#009e2f; margin-bottom:20px; }
+.expert { padding:15px; background:#f8fbff; border:2px solid #71c9ff; margin-bottom:12px; border-radius:10px; }
+.nav { text-align:center; margin-bottom:20px; }
+.nav a { margin:0 10px; color:#0070b8; text-decoration:none; }
+input {
+  width:100%; padding:12px; margin-bottom:12px;
+  border:2px solid #71c9ff; border-radius:10px;
+  background:#f8fbff; font-size:14px;
+}
+button {
+  width:100%; padding:12px;
+  background:#009e2f; color:white; border:none;
+  border-radius:10px; cursor:pointer; font-size:14px;
+}
+button:hover { background:#007929; }
+</style>
+</head>
+
+<body>
+<div class="nav">
+  <a href="{{ url_for('index') }}">Home</a> |
+  <a href="{{ url_for('calculator') }}">Calculator</a> |
+  <a href="{{ url_for('login_page') }}">Doctor Login</a>
+</div>
+
+<div class="container">
+<h1>Expert Directory</h1>
+
+<div class="box">
+
+  <!-- Search Form -->
+  <form method="GET" action="{{ url_for('experts_page') }}">
+    <input type="text" name="q" value="{{ search }}" placeholder="Search expert by name...">
+    <button type="submit">Search</button>
+  </form>
+
+  <hr style="margin:20px 0;">
+
+  {% if experts|length == 0 %}
+      {% if search %}
+          <p style="text-align:center;">❌ No experts found for "{{ search }}"</p>
+      {% else %}
+          <p style="text-align:center;">Type a name above to search for specialists.</p>
+      {% endif %}
+  {% else %}
+      {% for e in experts %}
+        <div class="expert">
+          <strong>Name:</strong> {{ e.name }}<br>
+          <strong>Specialty:</strong> {{ e.specialty }}<br>
+          <strong>Verification Link:</strong><br>
+          <a href="{{ e.verify_url }}" target="_blank">{{ e.verify_url }}</a>
+        </div>
+      {% endfor %}
+  {% endif %}
+
+</div>
+</div>
+
+</body>
+</html>

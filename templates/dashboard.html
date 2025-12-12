@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Doctor Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+body { font-family:"Arial Black",Arial,sans-serif; background:#e8faff; margin:0; padding:26px; }
+.container { max-width:900px; margin:auto; }
+.box { background:#fff; border:3px solid #009e2f; border-radius:14px; padding:20px; box-shadow:0 0 12px #b6e8d0; }
+h1 { color:#009e2f; text-align:center; margin-bottom:18px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.item { background:#f8fbff; border:2px solid #71c9ff; border-radius:12px; padding:14px; }
+.nav { text-align:center; margin-bottom:18px; }
+.nav a { margin:0 8px; text-decoration:none; color:#0070b8; }
+button { padding:10px 14px; border:none; border-radius:10px; background:#009e2f; color:#fff; cursor:pointer; font-size:14px; }
+button:hover { background:#007929; }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <a href="{{ url_for('index') }}">Home</a> |
+  <a href="{{ url_for('experts_page') }}">Experts</a> |
+  <a href="{{ url_for('calculator') }}">Calculator</a> |
+  <a href="{{ url_for('logout') }}">Logout</a>
+</div>
+
+<div class="container">
+  <h1>Doctor Dashboard</h1>
+
+  {% if user %}
+  <div class="box">
+    <div class="grid">
+      <div class="item"><strong>Name:</strong> {{ user.name }}</div>
+      <div class="item"><strong>Email:</strong> {{ user.email }}</div>
+      <div class="item"><strong>Specialty:</strong> {{ user.specialty }}</div>
+      <div class="item"><strong>State:</strong> {{ user.state }}</div>
+      <div class="item"><strong>License (NPI):</strong> {{ user.license }}</div>
+      <div class="item"><strong>System Serial:</strong> {{ user.serial }}</div>
+      <div class="item"><strong>Status:</strong> {{ user.status }}</div>
+    </div>
+
+    <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button onclick="alert('Coming soon: Profile update')">Update Profile</button>
+      <button onclick="alert('Coming soon: Generate new serial')">Generate New Serial</button>
+      <button onclick="alert('Coming soon: Delete account')">Delete Account</button>
+    </div>
+  </div>
+
+  {% else %}
+    <p style="text-align:center; color:red; font-size:18px;">
+      Session error — please <a href="{{ url_for('login_page') }}">log in</a> again.
+    </p>
+  {% endif %}
+</div>
+</body>
+</html>

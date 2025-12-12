@@ -1,0 +1,120 @@
+{
+    "articles": [
+        {
+            "text": "Lose 10 lbs in one week by drinking lemon water.\r\n",
+            "expert_links": [],
+            "result": {
+                "verdict": "RISKY",
+                "reasons": [
+                    "No pounds-per-week claim detected.",
+                    "No expert links provided."
+                ],
+                "detected_lbs_per_week": null,
+                "valid_experts": [],
+                "invalid_experts": []
+            }
+        },
+        {
+            "text": "Lose 10 lbs in one week by drinking lemon water.\r\n",
+            "expert_links": [],
+            "result": {
+                "verdict": "RISKY",
+                "reasons": [
+                    "No pounds-per-week claim detected.",
+                    "No expert links provided."
+                ],
+                "detected_lbs_per_week": null,
+                "valid_experts": [],
+                "invalid_experts": []
+            }
+        },
+        {
+            "text": "Lose 10 lbs in one week by drinking lemon water.\r\n",
+            "expert_links": [
+                "Lose 10 lbs in one week by drinking lemon water."
+            ],
+            "result": {
+                "verdict": "RISKY",
+                "reasons": [
+                    "No pounds-per-week claim detected.",
+                    "Unverified expert links found."
+                ],
+                "detected_lbs_per_week": null,
+                "valid_experts": [],
+                "invalid_experts": [
+                    "Lose 10 lbs in one week by drinking lemon water."
+                ]
+            }
+        },
+        {
+            "text": "Lose 10 lbs in one week by drinking lemon water.\r\n",
+            "expert_links": [],
+            "result": {
+                "verdict": "RISKY",
+                "reasons": [
+                    "No pounds-per-week claim detected.",
+                    "No expert links provided."
+                ],
+                "detected_lbs_per_week": null,
+                "valid_experts": [],
+                "invalid_experts": []
+            }
+        },
+        {
+            "text": "Lose 10 lbs in one week by drinking lemon water.\r\n",
+            "expert_links": [],
+            "result": {
+                "verdict": "RISKY",
+                "reasons": [
+                    "No pounds-per-week claim detected.",
+                    "No expert links provided."
+                ],
+                "detected_lbs_per_week": null,
+                "valid_experts": [],
+                "invalid_experts": []
+            }
+        },
+        {
+            "text": "Lose 10 lbs in one week by drinking lemon water.\r\n",
+            "expert_links": [],
+            "result": {
+                "verdict": "RISKY",
+                "reasons": [
+                    "No pounds-per-week claim detected.",
+                    "No expert links provided."
+                ],
+                "detected_lbs_per_week": null,
+                "valid_experts": [],
+                "invalid_experts": []
+            }
+        },
+        {
+            "text": "Lose 10 lbs in one week by drinking lemon water.\r\n",
+            "expert_links": [],
+            "result": {
+                "verdict": "MISINFORMATION",
+                "reasons": [
+                    "Claim of 10.00 lbs/week is extremely unsafe and unrealistic.",
+                    "No expert links provided."
+                ],
+                "detected_lbs_per_week": 10.0,
+                "valid_experts": [],
+                "invalid_experts": []
+            }
+        },
+        {
+            "text": "A new miracle detox claims you can lose 15 lbs in one week by drinking only cucumber water and avoiding solid food. The article states that this is medically approved and com\r\n",
+            "expert_links": [],
+            "result": {
+                "verdict": "MISINFORMATION",
+                "reasons": [
+                    "Claim of 15.00 lbs/week is extremely unsafe and unrealistic.",
+                    "No expert links provided."
+                ],
+                "detected_lbs_per_week": 15.0,
+                "valid_experts": [],
+                "invalid_experts": []
+            }
+        }
+    ]
+}

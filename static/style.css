@@ -1,0 +1,150 @@
+/* ===============================
+   GLOBAL RESET — SAFE
+================================*/
+* {
+    box-sizing: border-box;
+}
+
+/* ===============================
+   GENERAL PAGE STYLE
+================================*/
+body {
+    font-family: "Arial Black", Arial, sans-serif;
+    background: #e8faff;
+    margin: 0;
+    padding: 25px;
+}
+
+/* ===============================
+   TOP NAV
+================================*/
+.nav, .top-nav {
+    width: 100%;
+    background: #009e2f;
+    padding: 12px 0;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    border-bottom: 3px solid #00781f;
+}
+
+.nav a,
+.top-nav a {
+    color: white;
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 15px;
+    text-decoration: none;
+    padding: 6px 12px;
+    background: #00b43c;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.nav a:hover,
+.top-nav a:hover {
+    background: #00781f;
+    transform: scale(1.05);
+}
+
+/* ===============================
+   EXPERT PAGE ONLY
+================================*/
+.experts-page .expert-card {
+    background: #f8fbff;
+    border: 2px solid #71c9ff;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+/* Search bar — ONLY in Experts page */
+.experts-page #searchExperts {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid #71c9ff;
+    background: #f8fbff;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* ===============================
+   INDEX (HOME PAGE) ONLY
+================================*/
+.index-page textarea,
+.index-page input,
+.index-page select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid #71c9ff;
+    background: #f8fbff;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 12px;
+}
+
+.index-page button {
+    background: linear-gradient(180deg, #00b43c, #009e2f);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.index-page button:hover {
+    background: linear-gradient(180deg, #008f2a, #00781f);
+    transform: scale(1.02);
+}
+
+/* Result box (AI feedback) */
+.index-page #resultBox {
+    width: 100%;
+    max-height: 270px;
+    padding: 14px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 3px solid #009e2f;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    font-size: 14px;
+    box-shadow: inset 0 0 5px #aee8c3;
+}
+
+/* ===============================
+   DOCTOR DASHBOARD ONLY
+================================*/
+.dashboard-page .box {
+    background: white;
+    border: 3px solid #009e2f;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 0 12px #b6e8d0;
+}
+
+.dashboard-page .item {
+    background: #f8fbff;
+    border: 2px solid #71c9ff;
+    padding: 14px;
+    border-radius: 12px;
+}
+
+/* Dashboard buttons */
+.dashboard-page button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    background: #009e2f;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.dashboard-page button:hover {
+    background: #007929;
+}

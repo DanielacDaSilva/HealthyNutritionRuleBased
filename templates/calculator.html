@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Scientific Weight Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Scientific Weight Change Calculator</h1>
+
+    <form method="POST" action="{{ url_for('calculator_result') }}" class="card">
+
+        <label>Weight (lbs):</label>
+        <input type="number" step="0.1" name="weight_lbs" required>
+
+        <label>Height (cm):</label>
+        <input type="number" step="0.1" name="height_cm" required>
+
+        <label>Age:</label>
+        <input type="number" name="age" required>
+
+        <label>Sex:</label>
+        <select name="sex" required>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+        </select>
+
+        <label>Daily Calorie Intake:</label>
+        <input type="number" name="calories_in" required>
+
+        <label>Activity Level:</label>
+        <select name="activity" required>
+            <option value="sedentary">Sedentary</option>
+            <option value="lightly_active">Lightly Active</option>
+            <option value="moderately_active">Moderately Active</option>
+            <option value="very_active">Very Active</option>
+            <option value="extra_active">Extra Active</option>
+        </select>
+
+        <button type="submit">Calculate</button>
+    </form>
+
+    <a href="{{ url_for('index') }}" class="back">← Back to Analyzer</a>
+</div>
+
+</body>
+</html>

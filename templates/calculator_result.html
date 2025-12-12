@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculation Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Weight Change Estimate</h1>
+
+    <div class="card">
+        <h2>Your Results</h2>
+        <p><strong>BMR:</strong> {{ bmr }} kcal/day</p>
+        <p><strong>TDEE:</strong> {{ tdee }} kcal/day</p>
+        <p><strong>Daily Calorie Balance:</strong> {{ deficit }} kcal/day</p>
+        <p><strong>Estimated Weekly Weight Change:</strong> {{ weekly_lbs }} lbs/week</p>
+        <p><strong>Classification:</strong> {{ classification }}</p>
+    </div>
+
+    <a href="{{ url_for('calculator') }}" class="back">← Back to Calculator</a>
+</div>
+
+</body>
+</html>
